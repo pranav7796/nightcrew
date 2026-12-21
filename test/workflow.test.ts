@@ -149,6 +149,20 @@ describe("contribution workflow (Omega)", () => {
     deps.store.close();
   });
 
+  it("uses a non-empty reason when a failed run has no reason or failed steps", () => {
+    const deps = makeDeps(root);
+    deps.store.enqueue({ repo: REPO, issueNumber: 9, title: "x", priority: 1 });
+    const o = new Orchestrator(deps);
+    const classify = (o as unknown as { classify: (t: unknown, r: unknown, c: boolean) => { status: string; reason?: string } }).classify.bind(o);
+    const r = classify(
+      deps.store.get(`${REPO}#9`),
+      { status: "failed", steps: [], checkpoints: [] },
+      false
+    );
+    expect(r.reason).toBe("workflow failed without a reason");
+    deps.store.close();
+  });
+
   it("a rejected plan ends the task without touching code", async () => {
     const deps = makeDeps(root);
     deps.store.enqueue({ repo: REPO, issueNumber: 2, title: "x", priority: 1 });
