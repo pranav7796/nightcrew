@@ -207,4 +207,17 @@ describe("contribution workflow (Omega)", () => {
     expect(await git(join(root, "origin.git"), ["rev-parse", "nightcrew/issue-3"])).toBe(a.pushedSha);
     deps.store.close();
   }, 90_000);
+
+  it("falls back to 'failed' on empty failure reason (#2)", async () => {
+    const root = mkdtempSync(join(tmpdir(), "nc-empty-reason-"));
+    const deps = makeDeps(root);
+    deps.store.enqueue({ repo: REPO, issueNumber: 99, title: "t", priority: 50 });
+    const task = deps.store.get(`${REPO}#99`)!;
+    const o = new Orchestrator(deps);
+    const classify = (o as unknown as { classify: (t: unknown, r: unknown, c: boolean) => { status: string; reason?: string } }).classify.bind(o);
+
+    expect(classify(task, { status: "failed", statusReason: undefined, steps: [] }, false).reason).toBe("failed");
+    expect(classify(task, { status: "failed", statusReason: "  ", steps: [{ status: "succeeded" }] }, false).reason).toBe("failed");
+    deps.store.close();
+  });
 });
