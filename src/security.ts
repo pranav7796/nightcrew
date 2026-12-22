@@ -6,7 +6,7 @@ const SECRET_PATTERNS: RegExp[] = [
   /gh[pousr]_[A-Za-z0-9]{20,}/g, // GitHub tokens
   /github_pat_[A-Za-z0-9_]{20,}/g,
   /sk-ant-[A-Za-z0-9_-]{10,}/g, // Anthropic
-  /sk-[A-Za-z0-9]{20,}/g, // OpenAI-style
+  /sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}/g, // OpenAI-style
   /squ_[A-Za-z0-9]{20,}|sqp_[A-Za-z0-9]{20,}|sqa_[A-Za-z0-9]{20,}/g, // SonarQube
   /AKIA[0-9A-Z]{16}/g, // AWS access key id
   /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g

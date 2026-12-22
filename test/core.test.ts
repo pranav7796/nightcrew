@@ -19,6 +19,10 @@ describe("security", () => {
     registerSecret("supersecretvalue123");
     expect(redact("x supersecretvalue123 y")).toBe("x [REDACTED] y");
     expect(redact("ghp_abcdefghijklmnopqrstuvwxyz0123")).toBe("[REDACTED]");
+    expect(redact("key sk-proj-AbCdEfGhIj_KlMnOpQrStUv-WxYz0123456789")).toBe("key [REDACTED]");
+    expect(redact("key sk-svcacct-AbCdEfGhIj_KlMnOpQrStUv-WxYz0123456789")).toBe("key [REDACTED]");
+    expect(redact("key sk-admin-AbCdEfGhIj_KlMnOpQrStUv-WxYz0123456789")).toBe("key [REDACTED]");
+    expect(redact("key sk-ant-api03-AbCdEfGhIj_KlMnOpQrStUv")).toBe("key [REDACTED]");
     expect(redactValue({ apiKey: "plain", nested: { note: "ghp_abcdefghijklmnopqrstuvwxyz0123" } })).toEqual({ apiKey: "[REDACTED]", nested: { note: "[REDACTED]" } });
   });
 
